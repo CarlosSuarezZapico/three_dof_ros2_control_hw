@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="base_link"/>
+
+    <link name="link1">
+        <visual>
+            <geometry>
+                <mesh filename="package://three_dof_ros2_control_hw/meshes/link1.stl"/>
+            </geometry>
+            <material name="trans_black"/>
+        </visual>
+        <inertial>
+            <!-- COM relative to link frame -->
+            <origin xyz="-0.0019 0.00038 0.03498" rpy="0 0 0"/>
+            <mass value="1.839"/>
+            <inertia ixx="0.00278934104" 
+                     ixy="-0.00005084474" 
+                     ixz="-0.00004624687"
+                     iyy="0.00303463544"
+                     iyz="-0.00443045727"
+                     izz="0.0000091839"/>
+        </inertial>
+    </link>
+
+            <joint name="base_fixed" type="fixed">
+                <parent link="base_link"/>
+                <child link="link1"/>
+                <origin rpy="0 0 0"/>
+            </joint>
+
+    <link name="link2">
+        <visual>
+            <geometry>
+                <mesh filename="package://three_dof_ros2_control_hw/meshes/link2.stl"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+        <inertial>
+            <!-- Center of mass relative to link frame (meters) -->
+            <origin xyz="-0.00583 0.00016 0.06589" rpy="0 0 0"/>
+            <!-- Mass (kg) -->
+            <mass value="1.40034"/>
+            <!-- Inertia tensor about COM, expressed in link frame (kg·m²) -->
+            <inertia
+                ixx="0.00264300019"
+                ixy="-0.00000625632"
+                ixz="-0.00003639732"
+                iyy="0.00082566332"
+                iyz="0.00000379582"
+                izz="0.00152712043"/>
+        </inertial>
+    </link>
+
+            <joint name="joint1" type="revolute">
+                <parent link="link1"/>
+                <child link="link2"/>
+                <origin rpy="0 0 0" xyz="0 0 0.0674"/>
+                <axis xyz="0 0 1"/>
+                <limit effort="9.0" lower="0.0" upper="6.283185307" velocity="0.5"/>
+            </joint>
+
+    <link name="link3">
+        <visual>
+            <geometry>
+                <mesh filename="package://three_dof_ros2_control_hw/meshes/link3.stl"/>
+            </geometry>
+            <material name="trans_black"/>
+        </visual>
+        <inertial>
+            <!-- Center of mass relative to link frame (meters) -->
+            <origin xyz="0.31555 -0.00031 -0.01933" rpy="0 0 0"/>
+            <!-- Mass (kg) -->
+            <mass value="0.94829"/>
+            <!-- Inertia tensor about COM, expressed in link frame (kg·m^2) -->
+            <inertia
+                ixx="0.00058504912"
+                ixy="-0.00002024881"
+                ixz="0.00000076570"
+                iyy="0.01797813505"
+                iyz="0.00000606387"
+                izz="0.01825888481"/>
+        </inertial>
+    </link>
+
+            <joint name="joint2" type="revolute">
+                <parent link="link2"/>
+                <child link="link3"/>
+                <origin rpy="3.14159 1.570796 0" xyz="0.01635 0 0.0692"/>
+                <axis xyz="0 0 -1"/>
+                <limit effort="9.0" lower="0.0" upper="6.283185307" velocity="0.5"/>
+            </joint>
+
+    <link name="link4">
+        <visual>
+            <geometry>
+                <mesh filename="package://three_dof_ros2_control_hw/meshes/link4.stl"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+        <inertial>
+            <!-- Center of mass relative to link frame (meters) -->
+            <origin xyz="0.18410 0.00070 0.02482" rpy="0 0 0"/>
+            <!-- Mass (kg) -->
+            <mass value="0.26066"/>
+            <!-- Inertia tensor about COM, expressed in link frame (kg·m^2) -->
+            <inertia
+                ixx="0.00005530352"
+                ixy="0.00001646472"
+                ixz="0.00010521295"
+                iyy="0.00458679462"
+                iyz="0.00000042231"
+                izz="0.00458223009"/>
+        </inertial>
+    </link>
+
+            <joint name="joint3" type="revolute">
+                <parent link="link3"/>
+                <child link="link4"/>
+                <origin rpy="3.14159 0 0" xyz="0.38719 0 -0.0387"/>
+                <axis xyz="0 0 1"/>
+                <limit effort="9.0" lower="0.0" upper="6.283185307" velocity="0.5"/>
+            </joint>
+
+    <link name="contact_point"/>
+
+            <joint name="fixed_2_ee" type="fixed">
+                <origin rpy="0 0 0" xyz=" 0.34 0 0.027"/>
+                <parent link="link4"/>
+                <child link="contact_point"/>
+            </joint>
+
+</robot>
+
+

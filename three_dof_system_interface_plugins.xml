@@ -1,0 +1,8 @@
+<library path="three_dof_ros2_control_hw">
+  <class
+    name="three_dof_ros2_control_hw/three_dof_HW"
+    type="three_dof_ros2_control_hw::three_dof_HW"
+    base_class_type="hardware_interface::SystemInterface">
+    <description>3-DOF CAN motor SystemInterface</description>
+  </class>
+</library>
